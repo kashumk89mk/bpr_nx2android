@@ -1937,6 +1937,17 @@
         }
 
         function downloadDiagnosticLog() {
+            const logPath = '/sdcard/Android/data/org.nx2a.bpr/files/log.txt';
+            if (typeof AndroidBridge !== 'undefined' && AndroidBridge.copyLog) {
+                const res = AndroidBridge.copyLog();
+                if (res && res.startsWith('ok:')) {
+                    const parts = res.split(':');
+                    showFacetedToast(t('logCopied'), parts[1] + ' lines • ' + logPath, 'confirm');
+                } else {
+                    showFacetedToast('Log', (res ? res.replace('err:', '') : 'Launch game first') + ' • ' + logPath, 'ice');
+                }
+                return;
+            }
             const blob = new Blob([generateDiagnosticLog()], { type: 'text/plain;charset=utf-8' });
             triggerDownload(blob, 'nx2android_bpr_runtime.log');
             showFacetedToast(t('toastLogSaved'), 'nx2android_bpr_runtime.log', 'ice');
