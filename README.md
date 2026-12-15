@@ -2,7 +2,7 @@
 
 [![Telegram](https://img.shields.io/badge/Telegram-@lshkports-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/lshkports)
 
-[English](#english) | [Русский](#русский)
+[English](#english)
 
 ---
 
